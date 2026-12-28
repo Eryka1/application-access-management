@@ -1,0 +1,61 @@
+
+@extends('layouts.main')
+
+@section('content')
+
+    <h1>Employees</h1>
+
+    <p class="text-muted">
+        Manage employees within the organisation.
+    </p>
+
+    <a href="{{ route('employees.create') }}" class="btn btn-primary mb-3">
+        + Add Employee
+    </a>
+    {{-- Check whether any employees exist --}}
+    @if ($employees->count() > 0)
+
+        <table class="table table-bordered table-striped bg-white">
+
+            {{-- Table headings --}}
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Phone</th>
+                    <th>Employment Date</th>
+                </tr>
+            </thead>
+
+            {{-- Table records --}}
+            <tbody>
+
+                {{-- Loop through every employee --}}
+                @foreach ($employees as $employee)
+
+                    <tr>
+                        <td>{{ $employee->id }}</td>
+                        <td>{{ $employee->name }}</td>
+                        <td>{{ $employee->email }}</td>
+                        <td>{{ $employee->department }}</td>
+                        <td>{{ $employee->phone }}</td>
+                        <td>{{ $employee->employment_date }}</td>
+                    </tr>
+
+                @endforeach
+
+            </tbody>
+
+        </table>
+
+    @else
+
+        <div class="alert alert-info">
+            No employees found.
+        </div>
+
+    @endif
+
+@endsection
