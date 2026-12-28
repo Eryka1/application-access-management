@@ -28,10 +28,9 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         // server-side validation
-        $validated = $request->validated([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:225|unique:employee,email',
-            'department' => 'required|string|max:100',
+            'email' => 'required|email|max:255|unique:employees,email',            'department' => 'required|string|max:100',
             'phone' => 'nullable|string|max:20',
             'employment_date' => 'required|date',
         ]);

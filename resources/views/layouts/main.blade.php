@@ -1,5 +1,5 @@
-<!-- Shared across all pages
-    Nav Bar, Bootstrap refrences and page structure -->
+{{-- Shared across all pages
+    Nav Bar, Bootstrap refrences and page structure --}}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -10,13 +10,13 @@
 
     <title>Application Access Manager</title>
 
-    <!-- Bootstrap CSS - Retrieves from public folder-->
+    {{-- Bootstrap CSS - Retrieves from public folder--}}
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
 </head>
 
 <body class="bg-light">
 
-    <!-- Shared Navigation Bar -->
+    {{-- Shared Navigation Bar --}}
     <nav class="navbar navbar-expand-md navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="/dashboard">Application Access Manager</a>
@@ -38,15 +38,17 @@
         </div>
     </nav>
 
-    <!-- Individual Page Content -->
-    <!-- Every page will inherit same master layout but provide its own content -->
     <main class="container mt-4">
 
+        {{-- Reusable success and error alerts (flash messages)--}}
+        @include('partials.alerts')
+
+        {{-- Every page will inherit same master layout but provide its own content --}}
+        {{-- Individual page content --}}
         @yield('content')
 
     </main>
-
-    <!-- For the Nav bar button to work -->
+    {{-- For the Nav bar button to work --}}
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 </body>
