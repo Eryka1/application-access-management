@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,3 +17,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// /dashboard -> URL user visits
+// DashbordController::class -> Controller responsible for the request 
+// index -> Method that will be executed
+// name('dashboard') -> gives route a name
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
+
+    
