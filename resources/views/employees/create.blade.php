@@ -24,7 +24,9 @@
             <!-- Employee Name -->
             <div class="form-group">
                 <label for="name">Full Name *</label>
-
+                    <!-- old() retrieves previously submitted form data 
+                            when laravel redirects the user back to the form, 
+                                usually after failed validation -->
                 <input type="text"
                        class="form-control @error('name') is-invalid @enderror"
                        id="name"
@@ -88,6 +90,7 @@
                        name="phone"
                        value="{{ old('phone') }}"
                        maxlength="20">
+                       
 
                 @error('phone')
                     <div class="invalid-feedback">

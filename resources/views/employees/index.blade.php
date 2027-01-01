@@ -26,6 +26,7 @@
                     <th>Department</th>
                     <th>Phone</th>
                     <th>Employment Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -42,6 +43,15 @@
                         <td>{{ $employee->department }}</td>
                         <td>{{ $employee->phone }}</td>
                         <td>{{ $employee->employment_date }}</td>
+                        
+                        {{-- Actions for the selected employee --}}
+                        <td>
+                            <a 
+                                href="{{ route('employees.show', $employee->id) }}"
+                                class="btn btn-info btn-sm">
+                                View
+                            </a>
+                        </td>
                     </tr>
 
                 @endforeach

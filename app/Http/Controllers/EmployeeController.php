@@ -1,47 +1,55 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
 use App\Models\Employee;
 
 class EmployeeController extends Controller
 {
-    // Display all employees
+    // READ - Display all employees
     public function index()
     {
-        // retrieve from database (through model)
         $employees = Employee::all();
 
-        // pass employees to index view (to display to user)
         return view('employees.index', compact('employees'));
     }
 
-    // Display Add employee form
+
+    // CREATE - Display Add Employee form
     public function create()
     {
         return view('employees.create');
     }
 
-    // Validate and Save a new employee
-    // Request -> contains info submitted though Add Employee Form
+
+    // STORE - Validate and save a new employee
+    // Request -> contains info submitted through Add Employee Form
     public function store(Request $request)
     {
-        // server-side validation
+        // Server-side validation
+        // Checks the submitted data before saving it to the database
         $validated = $request->validate([
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:255|unique:employees,email',            'department' => 'required|string|max:100',
+            'email' => 'required|email|max:255|unique:employees,email',
+            'department' => 'required|string|max:100',
             'phone' => 'nullable|string|max:20',
             'employment_date' => 'required|date',
         ]);
 
-        // validated employees are saved to database
+
+        // Validated employee details are saved to the database
         Employee::create($validated);
 
-        // Redirect to employee list (index) + success message
         return redirect()->route('employees.index')
-            ->with('success', 'Employee addedd successfully');
+            ->with('success', 'Employee added successfully');
     }
 
 
+    // SHOW - Display a specific employee
+    public function show($id)
+    {
+        $employee = Employee::findOrFail($id);
+
+        return view('employees.show', compact('employee'));
+    }
 }

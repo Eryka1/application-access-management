@@ -34,6 +34,11 @@ Route::get('/employees', [EmployeeController::class, 'index'])
 Route::get('/employees/create', [EmployeeController::class, 'create'])
     ->name('employees.create');
 
-// Save a new employee
+
+// Save a new employee (submitting the add employee form)
 Route::post('/employees', [EmployeeController::class, 'store'])
     ->name('employees.store');
+
+// Show an employee
+Route::get('/employees/{id}', [EmployeeController::class, 'show'])
+    ->name('employees.show');
