@@ -19,10 +19,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// /dashboard -> URL user visits
-// DashbordController::class -> Controller responsible for the request 
-// index -> Method that will be executed
-// name('dashboard') -> gives route a name
+// Display recent application + employee table
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
@@ -34,7 +31,6 @@ Route::get('/employees', [EmployeeController::class, 'index'])
 Route::get('/employees/create', [EmployeeController::class, 'create'])
     ->name('employees.create');
 
-
 // Save a new employee (submitting the add employee form)
 Route::post('/employees', [EmployeeController::class, 'store'])
     ->name('employees.store');
@@ -42,3 +38,11 @@ Route::post('/employees', [EmployeeController::class, 'store'])
 // Show an employee
 Route::get('/employees/{id}', [EmployeeController::class, 'show'])
     ->name('employees.show');
+
+// Display the Edit Employee form
+Route::get('/employees/{id}/edit', [EmployeeController::class, 'edit'])
+    ->name('employees.edit');
+
+// Update an existing employee
+Route::put('/employees/{id}', [EmployeeController::class, 'update'])
+    ->name('employees.update');

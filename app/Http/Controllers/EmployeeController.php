@@ -6,7 +6,7 @@ use App\Models\Employee;
 
 class EmployeeController extends Controller
 {
-    // READ - Display all employees
+    // Display all employees
     public function index()
     {
         $employees = Employee::all();
@@ -15,7 +15,7 @@ class EmployeeController extends Controller
     }
 
 
-    // CREATE - Display Add Employee form
+    // Display Add Employee form
     public function create()
     {
         return view('employees.create');
@@ -47,9 +47,38 @@ class EmployeeController extends Controller
 
     // SHOW - Display a specific employee
     public function show($id)
-    {
+    {   
+        // return a 404 error if emplyee not found
         $employee = Employee::findOrFail($id);
 
         return view('employees.show', compact('employee'));
     }
+    
+    public function edit($id)
+    {
+        $employee = Employee::findOrFail($id);
+
+        return view('employees.edit', compact('employee'));
+    }
+
+    // will be recieving form data (updated data)
+    public function update(Request $request, $id)
+    {
+        $employee = Employee::findOrFail($id);
+
+
+        // Server-side validation
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',                /*excludes the emplpyee currently being edited*/
+            'email' => 'required|email|max:255|unique:employees,email,' . $employee->id,
+            'department' => 'required|string|max:100',
+            'phone' => 'nullable|string|max:20',
+            'employment_date' => 'required|date',
+        ]);
+
+        $employee->update($validated);
+
+        return redirect()->route('employees.index')
+            ->with('success', 'Employee updated successfully.');
+    }   
 }

@@ -9,7 +9,7 @@ class Employee extends Model
 {
     use HasFactory;
     
-    // enable mass assigment
+    // enable Mass assigment
     protected $fillable = 
     [
         'name',

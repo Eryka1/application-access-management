@@ -46,11 +46,19 @@
                         
                         {{-- Actions for the selected employee --}}
                         <td>
-                            <a 
-                                href="{{ route('employees.show', $employee->id) }}"
+
+                            {{-- View selected employee --}}
+                            <a href="{{ route('employees.show', $employee->id) }}"
                                 class="btn btn-info btn-sm">
                                 View
                             </a>
+
+                            {{-- Edit selected employee --}}
+                            <a href="{{ route('employees.edit', $employee->id) }}"
+                                class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
                         </td>
                     </tr>
 
