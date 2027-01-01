@@ -46,3 +46,7 @@ Route::get('/employees/{id}/edit', [EmployeeController::class, 'edit'])
 // Update an existing employee
 Route::put('/employees/{id}', [EmployeeController::class, 'update'])
     ->name('employees.update');
+
+// Delete an existing employee
+Route::delete('/employees/{id}', [EmployeeController::class, 'destroy'])
+    ->name('employees.destroy');

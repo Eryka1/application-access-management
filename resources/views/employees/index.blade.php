@@ -59,6 +59,25 @@
                                 Edit
                             </a>
 
+                            {{-- Delete selected employee --}}
+                            <form action="{{ route('employees.destroy', $employee->id) }}"
+                                method="POST"
+                                class="d-inline"
+                                onsubmit="return confirm('Are you sure you want to delete this employee? All associated access assignments will also be deleted.');">
+
+                                {{-- Protects the form against CSRF attacks --}}
+                                @csrf
+
+                                {{-- Method Spoofing - Treats the request as DELETE --}}
+                                @method('DELETE')
+
+                                {{-- Submits the delete request --}}
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+
+                            </form>
+
                         </td>
                     </tr>
 
